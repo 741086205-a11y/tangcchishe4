@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>经典贪吃蛇游戏</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-wrapper">
+        <div class="game-header">
+            <h1 class="game-title">🐍 贪吃蛇大作战</h1>
+            <div class="game-stats">
+                <div class="stat-item">
+                    <span class="stat-label">当前得分</span>
+                    <span class="stat-value" id="current-score">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">历史最高</span>
+                    <span class="stat-value" id="high-score">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">游戏等级</span>
+                    <span class="stat-value" id="game-level">1</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="game-container">
+            <div class="game-board">
+                <canvas id="gameCanvas" width="480" height="480"></canvas>
+                <div class="game-overlay" id="gameOverlay">
+                    <div class="overlay-content">
+                        <h2 id="overlayTitle">准备开始游戏</h2>
+                        <p id="overlayMessage">按空格键开始游戏</p>
+                        <div class="overlay-buttons">
+                            <button id="startButton" class="game-btn primary">开始游戏</button>
+                            <button id="pauseButton" class="game-btn secondary">暂停</button>
+                            <button id="restartButton" class="game-btn danger">重新开始</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="game-sidebar">
+                <div class="control-panel">
+                    <h3>游戏控制</h3>
+                    <div class="controls-grid">
+                        <div class="control-item">
+                            <div class="key-display">↑</div>
+                            <span>向上</span>
+                        </div>
+                        <div class="control-item">
+                            <div class="key-display">↓</div>
+                            <span>向下</span>
+                        </div>
+                        <div class="control-item">
+                            <div class="key-display">←</div>
+                            <span>向左</span>
+                        </div>
+                        <div class="control-item">
+                            <div class="key-display">→</div>
+                            <span>向右</span>
+                        </div>
+                        <div class="control-item">
+                            <div class="key-display">Space</div>
+                            <span>暂停/继续</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="settings-panel">
+                    <h3>游戏设置</h3>
+                    <div class="setting-item">
+                        <label for="speedSlider">游戏速度:</label>
+                        <input type="range" id="speedSlider" min="1" max="10" value="5">
+                        <span id="speedValue">5</span>
+                    </div>
+                    <div class="setting-item">
+                        <label for="soundToggle">音效:</label>
+                        <input type="checkbox" id="soundToggle" checked>
+                    </div>
+                    <div class="setting-item">
+                        <label for="themeSelect">主题:</label>
+                        <select id="themeSelect">
+                            <option value="classic">经典</option>
+                            <option value="neon">霓虹</option>
+                            <option value="retro">复古</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="achievements-panel">
+                    <h3>成就系统</h3>
+                    <div class="achievement-list" id="achievementList">
+                        <div class="achievement-item locked">
+                            <span class="achievement-icon">🏆</span>
+                            <div class="achievement-info">
+                                <div class="achievement-name">初出茅庐</div>
+                                <div class="achievement-desc">获得第一分</div>
+                            </div>
+                        </div>
+                        <div class="achievement-item locked">
+                            <span class="achievement-icon">🎯</span>
+                            <div class="achievement-info">
+                                <div class="achievement-name">百分达人</div>
+                                <div class="achievement-desc">得分达到100分</div>
+                            </div>
+                        </div>
+                        <div class="achievement-item locked">
+                            <span class="achievement-icon">⚡</span>
+                            <div class="achievement-info">
+                                <div class="achievement-name">速度之王</div>
+                                <div class="achievement-desc">达到最高速度等级</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="game-footer">
+            <p>使用方向键控制蛇的移动，吃到食物增长身体获得分数！</p>
+            <p>小心不要撞到墙壁或自己的身体哦~ 🎮</p>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
